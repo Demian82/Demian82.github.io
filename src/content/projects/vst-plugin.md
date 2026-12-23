@@ -11,7 +11,7 @@ stack:
   - Audio DSP
 repoUrl: https://github.com/Demian82/VSTPlugin
 featured: true
-order: 2
+order: 3
 ---
 
 ## Overview
