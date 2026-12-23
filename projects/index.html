@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Selected engineering and research projects by DongHyeon Ro."><title>Projects · DongHyeon Ro</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous"><script>
+      (() => {
+        const saved = localStorage.getItem('demian82-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/cv.BPNEpHVV.css"></head> <body> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/">~/demian82</a> <nav class="nav" aria-label="Main navigation"> <a href="/" class> home </a><a href="/projects/" class="active"> projects </a><a href="/notes/" class> notes </a><a href="/cv/" class> cv </a> <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme">
+◐
+</button> </nav> </div> </header> <main> <div class="container">  <div class="kicker">/PROJECTS</div> <h1>Projects</h1> <p class="lead-ko" style="margin-bottom:28px;">
+공개 저장소 프로젝트와 코드가 비공개(Private)인 개인/연구 프로젝트의 개요를 함께 정리합니다.
+</p> <div class="grid-2"> <a class="card" href="/projects/flowscope/"> <div class="card-head"> <span class="card-title">flowscope</span> <span class="badge badge-private"> PRIVATE · OVERVIEW </span> </div> <p class="card-desc">Code structure, call and data-flow graph explorer with live execution tracing, sandboxed runs, virtual flow propagation, and local CLI AI Q&amp;A.</p> <div class="tag-row"> <span class="tag">Python</span><span class="tag">Jedi</span><span class="tag">WebView2</span><span class="tag">Graph Visualization</span> </div> </a><a class="card" href="/projects/orca-discord-notify/"> <div class="card-head"> <span class="card-title">orca-discord-notify</span> <span class="badge badge-public"> OPEN SOURCE </span> </div> <p class="card-desc">Orca plugin that sends Discord webhook notifications when AI agents (Claude, Codex, Antigravity, etc.) need input or finish work.</p> <div class="tag-row"> <span class="tag">TypeScript</span><span class="tag">Orca Plugin</span><span class="tag">Discord Webhook</span><span class="tag">Node.js</span> </div> </a><a class="card" href="/projects/vst-plugin/"> <div class="card-head"> <span class="card-title">VSTPlugin</span> <span class="badge badge-public"> OPEN SOURCE </span> </div> <p class="card-desc">Custom real-time audio effect / VST plugin built with C++, JUCE, and CMake.</p> <div class="tag-row"> <span class="tag">C++</span><span class="tag">JUCE</span><span class="tag">CMake</span><span class="tag">Audio DSP</span> </div> </a> </div>  </div> </main> <footer class="site-footer"> <div class="container footer-inner"> <span>© 2026 DongHyeon Ro · SCALE Lab, Keimyung University</span> <span> <a href="https://github.com/Demian82" target="_blank" rel="noreferrer">GitHub</a>  ·  <a href="https://sites.google.com/view/inalab/main" target="_blank" rel="noreferrer">SCALE Lab</a>  ·  <a href="mailto:donghyeon859@gmail.com">Email</a> </span> </div> </footer> <script>
+      document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        const next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('demian82-theme', next);
+      });
+    </script> </body> </html>

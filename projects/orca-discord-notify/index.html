@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Orca plugin that sends Discord webhook notifications when AI agents (Claude, Codex, Antigravity, etc.) need input or finish work."><title>orca-discord-notify · DongHyeon Ro</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous"><script>
+      (() => {
+        const saved = localStorage.getItem('demian82-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/cv.BPNEpHVV.css"></head> <body> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/">~/demian82</a> <nav class="nav" aria-label="Main navigation"> <a href="/" class> home </a><a href="/projects/" class="active"> projects </a><a href="/notes/" class> notes </a><a href="/cv/" class> cv </a> <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme">
+◐
+</button> </nav> </div> </header> <main> <div class="container">  <div style="margin-bottom:18px;"> <a href="/projects/" style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">← /projects</a> </div> <div class="kicker"> OPEN SOURCE PROJECT · Public Repository </div> <h1>orca-discord-notify</h1> <p class="lead" style="margin-bottom:18px;">Orca plugin that sends Discord webhook notifications when AI agents (Claude, Codex, Antigravity, etc.) need input or finish work.</p> <div class="btn-row" style="margin-bottom:24px;"> <a class="btn btn-primary" href="https://github.com/Demian82/orca-discord-notify" target="_blank" rel="noreferrer">
+View on GitHub ↗
+</a> <span class="tag" style="padding:6px 10px;">TypeScript</span><span class="tag" style="padding:6px 10px;">Orca Plugin</span><span class="tag" style="padding:6px 10px;">Discord Webhook</span><span class="tag" style="padding:6px 10px;">Node.js</span> </div> <article class="prose"> <h2 id="overview">Overview</h2>
+<p><strong>orca-discord-notify</strong>는 멀티 에이전트 IDE인 <strong>Orca</strong> 안에서 실행 중인 모든 AI 에이전트(Claude, Codex, Antigravity 등)가 <strong>사용자 입력·확인을 기다리거나 작업을 완료했을 때</strong> Discord 웹훅으로 모바일 푸시 알림을 보내는 플러그인입니다.</p>
+<p>에이전트별 개별 훅을 따로 관리하지 않고, Orca의 통합 <code>agent.status.changed</code> 이벤트만 구독하도록 설계했습니다.</p>
+<h2 id="key-features">Key Features</h2>
+<ul>
+<li><strong>노이즈 필터링</strong>: 짧은 작업(기본 30초 미만), 취소/중단된 작업, 3초 이내 상태 플립, 시작 직후 초기 상태는 알림에서 제외</li>
+<li><strong>보안 웹훅 저장</strong>: 설정에 입력한 Discord 웹훅 URL은 즉시 플러그인 전용 암호화 저장소(<code>secrets</code>)로 이동하고 평문 설정을 비우며, 오류·로그 출력 시 토큰을 자동 마스킹</li>
+<li><strong>Windows 자리비움(Idle) 감지</strong>: 선택적으로 PC 미사용 시간(분)을 넘겼을 때만 알림 전송 (<code>GetLastInputInfo</code>)</li>
+<li><strong>상태바 토글 및 명령 팔레트</strong>: 알림 켜기/끄기, 테스트 메시지 전송, 저장된 웹훅 삭제 지원</li>
+</ul> </article>  </div> </main> <footer class="site-footer"> <div class="container footer-inner"> <span>© 2026 DongHyeon Ro · SCALE Lab, Keimyung University</span> <span> <a href="https://github.com/Demian82" target="_blank" rel="noreferrer">GitHub</a>  ·  <a href="https://sites.google.com/view/inalab/main" target="_blank" rel="noreferrer">SCALE Lab</a>  ·  <a href="mailto:donghyeon859@gmail.com">Email</a> </span> </div> </footer> <script>
+      document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        const next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('demian82-theme', next);
+      });
+    </script> </body> </html>

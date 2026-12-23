@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ko"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Code structure, call and data-flow graph explorer with live execution tracing, sandboxed runs, virtual flow propagation, and local CLI AI Q&#38;A."><title>flowscope · DongHyeon Ro</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous"><script>
+      (() => {
+        const saved = localStorage.getItem('demian82-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/cv.BPNEpHVV.css"></head> <body> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/">~/demian82</a> <nav class="nav" aria-label="Main navigation"> <a href="/" class> home </a><a href="/projects/" class="active"> projects </a><a href="/notes/" class> notes </a><a href="/cv/" class> cv </a> <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme">
+◐
+</button> </nav> </div> </header> <main> <div class="container">  <div style="margin-bottom:18px;"> <a href="/projects/" style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">← /projects</a> </div> <div class="kicker"> PRIVATE REPOSITORY · PROJECT OVERVIEW · Active Development </div> <h1>flowscope</h1> <p class="lead" style="margin-bottom:18px;">Code structure, call and data-flow graph explorer with live execution tracing, sandboxed runs, virtual flow propagation, and local CLI AI Q&amp;A.</p> <div class="btn-row" style="margin-bottom:24px;">  <span class="tag" style="padding:6px 10px;">Python</span><span class="tag" style="padding:6px 10px;">Jedi</span><span class="tag" style="padding:6px 10px;">WebView2</span><span class="tag" style="padding:6px 10px;">Graph Visualization</span> </div> <article class="prose"> <blockquote>
+<p><strong>Note</strong>: 현재 저장소는 Private으로 유지 중이며, 아키텍처와 핵심 기능 개요만 정리해 두었습니다.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p><strong>flowscope</strong>는 코드 구조, 함수의 입출력·호출 관계, 변수의 데이터 흐름을 <strong>인터랙티브 그래프 노드</strong>로 시각화하는 코드 탐색기입니다.
+정적 분석만으로 파악하기 어려운 런타임 동작을 보완하기 위해 세 가지 실행·추적 모드를 하나의 그래프 위에 겹쳐 비교할 수 있도록 설계했습니다.</p>
+<h2 id="graph-layers">Graph Layers</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Layer</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Structure</strong></td>
+<td align="left">모듈 › 클래스 › 함수 계층, <code>import</code> 의존성, 클래스 상속 관계</td>
+</tr>
+<tr>
+<td align="left"><strong>Call Graph</strong></td>
+<td align="left">함수 호출 관계 (<code>self</code>/<code>super</code>/생성자/지역 타입 추적 + Jedi 보완)</td>
+</tr>
+<tr>
+<td align="left"><strong>Data Flow</strong></td>
+<td align="left">변수·매개변수·반환값·속성(<code>self.x</code>) 간 값 이동 및 호출 위치(call-site) 연결</td>
+</tr>
+</tbody>
+</table>
+<h2 id="execution--analysis-modes">Execution &#x26; Analysis Modes</h2>
+<ol>
+<li><strong><code>trace</code> (실행 추적)</strong>: 실제 프로그램을 실행해 지나간 호출 경로, 인자·반환값, 예외를 기록합니다. (Python 3.12+에서는 <code>sys.monitoring</code> 기반 저오버헤드 추적 지원)</li>
+<li><strong><code>propagate</code> (가상 흐름 전파)</strong>: 코드를 실행하지 않고 선택한 값이 정방향으로 도달 가능한 지점과 역방향 출처, 통과하는 분기 조건을 계산합니다.</li>
+<li><strong><code>sandbox</code> (함수 샌드박스)</strong>: 특정 함수 하나에 임시 입력을 넣어 줄 단위 변수 변화를 확인합니다. 파일 쓰기·서브프로세스·네트워크 접근은 기본 차단합니다.</li>
+</ol>
+<h2 id="extensibility--desktop-app">Extensibility &#x26; Desktop App</h2>
+<ul>
+<li><strong>Plugin Protocol</strong>: Python 분석기가 내장되어 있으며, 공통 그래프 스키마를 출력하는 외부 플러그인으로 다른 언어 확장이 가능합니다.</li>
+<li><strong>Windows Desktop App</strong>: WebView2 기반 실행 앱으로 패키징되어 명령줄 없이 폴더 선택 → 그래프 탐색 → 로컬 CLI AI(<code>Claude</code>, <code>Codex</code>, <code>Antigravity</code>, <code>Gemini CLI</code>) 연동 코드 Q&#x26;A를 지원합니다.</li>
+</ul> </article>  </div> </main> <footer class="site-footer"> <div class="container footer-inner"> <span>© 2026 DongHyeon Ro · SCALE Lab, Keimyung University</span> <span> <a href="https://github.com/Demian82" target="_blank" rel="noreferrer">GitHub</a>  ·  <a href="https://sites.google.com/view/inalab/main" target="_blank" rel="noreferrer">SCALE Lab</a>  ·  <a href="mailto:donghyeon859@gmail.com">Email</a> </span> </div> </footer> <script>
+      document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        const next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('demian82-theme', next);
+      });
+    </script> </body> </html>
