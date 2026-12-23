@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <div style="margin-bottom:18px;">
+    <a href="/projects/" style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">← /projects</a>
+  </div>
+
+  <div class="kicker">
+    {project.data.visibility === 'public' ? 'OPEN SOURCE PROJECT' : 'PRIVATE REPOSITORY · PROJECT OVERVIEW'} · {project.data.status}
+  </div>
+  <h1>{project.data.title}</h1>
+  <p class="lead" style="margin-bottom:18px;">{project.data.summary}</p>
+
+  <div class="btn-row" style="margin-bottom:24px;">
+    {project.data.repoUrl && (
+      <a class="btn btn-primary" href={project.data.repoUrl} target="_blank" rel="noreferrer">
+        View on GitHub ↗
+      </a>
+    )}
+    {project.data.stack.map((s) => <span class="tag" style="padding:6px 10px;">{s}</span>)}
+  </div>
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.aboutEn } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.nameEn}` : `${SITE.nameEn} (${SITE.handle})`;
+const path = Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: 'home', match: (p: string) => p === '/' },
+  { href: '/projects/', label: 'projects', match: (p: string) => p.startsWith('/projects') },
+  { href: '/notes/', label: 'notes', match: (p: string) => p.startsWith('/notes') },
+  { href: '/cv/', label: 'cv', match: (p: string) => p.startsWith('/cv') },
+];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('demian82-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">{SITE.brand}</a>
+        <nav class="nav" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a href={item.href} class={item.match(path) ? 'active' : ''}>
+              {item.label}
+            </a>
+          ))}
+          <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {SITE.nameEn} · {SITE.labName}, {SITE.university}</span>
+        <span>
+          <a href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+          {' · '}
+          <a href={SITE.labUrl} target="_blank" rel="noreferrer">SCALE Lab</a>
+          {' · '}
+          <a href={`mailto:${SITE.email}`}>Email</a>
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        const next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('demian82-theme', next);
+      });
+    </script>
+  </body>
+</html>

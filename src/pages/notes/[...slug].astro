@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('notes')).filter((n) => !n.data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={note.data.title} description={note.data.summary}>
+  <div style="margin-bottom:18px;">
+    <a href="/notes/" style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">← /notes</a>
+  </div>
+
+  <div class="kicker">{note.data.category} · {fmtDate(note.data.date)}</div>
+  <h1>{note.data.title}</h1>
+  <p class="lead-ko" style="margin-bottom:16px;">{note.data.summary}</p>
+
+  {note.data.tags.length > 0 && (
+    <div class="tag-row" style="margin-bottom:28px;">
+      {note.data.tags.map((t) => <span class="tag">#{t}</span>)}
+    </div>
+  )}
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>

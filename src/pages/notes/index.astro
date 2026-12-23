@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const notes = (await getCollection('notes'))
+  .filter((n) => !n.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout title="Notes" description="Paper notes, study logs, and engineering articles.">
+  <div class="kicker">/NOTES</div>
+  <h1>Paper &amp; Study Notes</h1>
+  <p class="lead-ko" style="margin-bottom:28px;">
+    읽은 논문 정리, 멀티에이전트·강화학습 공부 기록, 개발 메모를 Markdown과 LaTeX 수식으로 정리합니다.
+  </p>
+
+  <div>
+    {notes.map((n) => (
+      <div class="post-row">
+        <div>
+          <a href={`/notes/${n.id}/`} style="text-decoration:none;">
+            <span class="post-title">{n.data.title}</span>
+          </a>
+          <div class="post-summary">{n.data.summary}</div>
+          {n.data.tags.length > 0 && (
+            <div class="tag-row" style="margin-top:8px;">
+              {n.data.tags.map((t) => <span class="tag">#{t}</span>)}
+            </div>
+          )}
+        </div>
+        <div class="post-meta">{fmtDate(n.data.date)} · {n.data.category}</div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

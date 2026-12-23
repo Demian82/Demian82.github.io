@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Projects" description="Selected engineering and research projects by DongHyeon Ro.">
+  <div class="kicker">/PROJECTS</div>
+  <h1>Projects</h1>
+  <p class="lead-ko" style="margin-bottom:28px;">
+    공개 저장소 프로젝트와 코드가 비공개(Private)인 개인/연구 프로젝트의 개요를 함께 정리합니다.
+  </p>
+
+  <div class="grid-2">
+    {projects.map((p) => (
+      <a class="card" href={`/projects/${p.id}/`}>
+        <div class="card-head">
+          <span class="card-title">{p.data.title}</span>
+          <span class={`badge ${p.data.visibility === 'public' ? 'badge-public' : 'badge-private'}`}>
+            {p.data.visibility === 'public' ? 'OPEN SOURCE' : 'PRIVATE · OVERVIEW'}
+          </span>
+        </div>
+        <p class="card-desc">{p.data.summary}</p>
+        <div class="tag-row">
+          {p.data.stack.map((s) => <span class="tag">{s}</span>)}
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

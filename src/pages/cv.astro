@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="CV" description={`Curriculum Vitae of ${SITE.nameEn}.`}>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:24px;">
+    <div>
+      <div class="kicker">/CV</div>
+      <h1 style="margin-bottom:6px;">{SITE.nameEn} ({SITE.nameKo})</h1>
+      <p style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">
+        {SITE.role} · {SITE.labName}, {SITE.university} · {SITE.location}
+      </p>
+    </div>
+    <div class="btn-row no-print" style="margin:0;">
+      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
+      <a class="btn" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:24px;"><span>Education &amp; Affiliation</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    {SITE.education.map((ed) => (
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">
+            {ed.url ? <a href={ed.url} target="_blank" rel="noreferrer">{ed.title}</a> : ed.title}
+          </span>
+          <span class="post-meta">{ed.period}</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--text);">{ed.org}</div>
+        <p class="card-desc">{ed.detail}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="section-label"><span>Research Interests</span></div>
+  <div class="grid-2">
+    {SITE.interests.map((item) => (
+      <div class="card">
+        <div class="card-title">{item.title}</div>
+        <p class="card-desc">{item.desc}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="section-label"><span>Selected Projects</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    {projects.map((p) => (
+      <div class="card">
+        <div class="card-head">
+          <a class="card-title" href={`/projects/${p.id}/`}>{p.data.title}</a>
+          <span class="post-meta">{p.data.stack.join(' · ')}</span>
+        </div>
+        <p class="card-desc">{p.data.summary}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="section-label"><span>Environment</span></div>
+  <div class="card">
+    <div style="font-family:var(--font-mono);font-size:13.5px;color:var(--text-strong);">
+      {SITE.environment.join(' · ')}
+    </div>
+  </div>
+</BaseLayout>

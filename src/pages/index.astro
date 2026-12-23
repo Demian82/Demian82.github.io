@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const notes = (await getCollection('notes'))
+  .filter((n) => !n.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout>
+  <section>
+    <div class="kicker">DEMIAN82 // RESEARCH &amp; ENGINEERING</div>
+    <h1>{SITE.nameEn} <span style="font-weight:500;color:var(--muted);font-size:0.65em;">({SITE.nameKo})</span></h1>
+    <p style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-bottom:18px;">
+      {SITE.role} · <a href={SITE.labUrl} target="_blank" rel="noreferrer">{SITE.labName}</a>, {SITE.university} · {SITE.location}
+    </p>
+    <p class="lead">{SITE.aboutEn}</p>
+    <p class="lead-ko">{SITE.aboutKo}</p>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/projects/">Projects →</a>
+      <a class="btn" href="/notes/">Paper &amp; Study Notes</a>
+      <a class="btn" href="/cv/">CV</a>
+      <a class="btn" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub @{SITE.handle}</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">
+      <span>Research Interests</span>
+      <a href={SITE.labUrl} target="_blank" rel="noreferrer">SCALE Lab ↗</a>
+    </div>
+    <div class="grid-2">
+      {SITE.interests.map((item) => (
+        <div class="card">
+          <div class="card-title">{item.title}</div>
+          <p class="card-desc">{item.desc}</p>
+          <div class="tag-row">
+            {item.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">
+      <span>Selected Projects</span>
+      <a href="/projects/">All projects →</a>
+    </div>
+    <div class="grid-2">
+      {projects.map((p) => (
+        <a class="card" href={`/projects/${p.id}/`}>
+          <div class="card-head">
+            <span class="card-title">{p.data.title}</span>
+            <span class={`badge ${p.data.visibility === 'public' ? 'badge-public' : 'badge-private'}`}>
+              {p.data.visibility === 'public' ? 'OPEN SOURCE' : 'PRIVATE · OVERVIEW'}
+            </span>
+          </div>
+          <p class="card-desc">{p.data.summary}</p>
+          <div class="tag-row">
+            {p.data.stack.map((s) => <span class="tag">{s}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">
+      <span>Recent Notes</span>
+      <a href="/notes/">All notes →</a>
+    </div>
+    <div>
+      {notes.map((n) => (
+        <div class="post-row">
+          <div>
+            <a href={`/notes/${n.id}/`} style="text-decoration:none;">
+              <span class="post-title">{n.data.title}</span>
+            </a>
+            <div class="post-summary">{n.data.summary}</div>
+          </div>
+          <div class="post-meta">{fmtDate(n.data.date)} · {n.data.category}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
